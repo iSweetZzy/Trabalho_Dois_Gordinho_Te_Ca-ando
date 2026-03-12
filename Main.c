@@ -16,6 +16,47 @@ void removerQuebraLinha(char *str) {
 struct Tabela *tabela = NULL;
 int total = 0;
 
+void Cadastrar() {
+
+    tabela = realloc(tabela, (total + 1) * sizeof(struct Tabela));
+
+    if (tabela == NULL) {
+        printf("Erro de memoria!\n");
+        exit(1);
+    }
+
+    tabela[total].id = total + 1;
+
+    printf("\n CADASTRAR \n");
+
+
+    printf("\nDigite o Nome: ");
+    fgets(tabela[total].nome, 500, stdin);
+    removerQuebraLinha(tabela[total].nome);
+
+    printf("Digite o Email: ");
+    fgets(tabela[total].email, 500, stdin);
+    removerQuebraLinha(tabela[total].email);
+
+    printf("Digite o Telefone: ");
+    fgets(tabela[total].telefone, 25, stdin);
+    removerQuebraLinha(tabela[total].telefone);
+    total++;
+}
+
+void Listar() {
+    if (total == 0) {
+        printf("\nNenhum cadastro encontrado.\n");
+        return;
+    }
+
+    for (int i = 0; i < total; i++) {
+        printf("\nID: %d", tabela[i].id);
+        printf(" | Nome: %s", tabela[i].nome);
+        printf(" | Email: %s", tabela[i].email);
+        printf(" | Telefone: %s\n", tabela[i].telefone);
+    }
+}
 
 int main() {
 
