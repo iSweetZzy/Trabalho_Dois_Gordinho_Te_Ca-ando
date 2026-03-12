@@ -58,6 +58,48 @@ void Listar() {
     }
 }
 
+void Editar() {
+    if (total == 0) {
+        printf("\nNenhum cadastro encontrado.\n");
+        return;
+    }
+
+    int idEditar;
+    printf("\n EDITAR \n");
+    printf("Digite o ID que deseja editar: ");
+    scanf("%d", &idEditar);
+    getchar();
+
+    for (int i = 0; i < total; i++) {
+        if (tabela[i].id == idEditar) {
+
+            printf("\nRegistro encontrado:\n");
+            printf("ID: %d | Nome: %s | Email: %s | Telefone: %s\n",
+                   tabela[i].id,
+                   tabela[i].nome,
+                   tabela[i].email,
+                   tabela[i].telefone);
+
+            printf("\nDigite o novo Nome: ");
+            fgets(tabela[i].nome, 500, stdin);
+            removerQuebraLinha(tabela[i].nome);
+
+            printf("Digite o novo Email: ");
+            fgets(tabela[i].email, 500, stdin);
+            removerQuebraLinha(tabela[i].email);
+
+            printf("Digite o novo Telefone: ");
+            fgets(tabela[i].telefone, 20, stdin);
+            removerQuebraLinha(tabela[i].telefone);
+
+            printf("\nCadastro atualizado com sucesso!\n");
+            return;
+        }
+    }
+
+    printf("ID nao encontrado.\n");
+}
+
 int main() {
 
     int opcao;
@@ -69,10 +111,19 @@ int main() {
 
         switch (opcao) {
             case 1:
+                Cadastrar();
                 break;
             case 2:
+                Listar();
                 break;
             case 3:
+                break;
+            case 4:
+                Editar();
+                break;
+            case 5:
+                break;
+            case 6:
                 break;
             case 4:
                 break;
