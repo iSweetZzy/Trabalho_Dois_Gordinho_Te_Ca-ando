@@ -59,6 +59,7 @@ void Listar() {
 }
 
 void Excluir() {
+void Editar() {
     if (total == 0) {
         printf("\nNenhum cadastro encontrado.\n");
         return;
@@ -73,6 +74,14 @@ void Excluir() {
     for (int i = 0; i < total; i++) {
 
         if (tabela[i].id == idExcluir) {
+    int idEditar;
+    printf("\n EDITAR \n");
+    printf("Digite o ID que deseja editar: ");
+    scanf("%d", &idEditar);
+    getchar();
+
+    for (int i = 0; i < total; i++) {
+        if (tabela[i].id == idEditar) {
 
             printf("\nRegistro encontrado:\n");
             printf("ID: %d | Nome: %s | Email: %s | Telefone: %s\n",
@@ -109,6 +118,138 @@ void Excluir() {
 }
 
 
+            printf("\nDigite o novo Nome: ");
+            fgets(tabela[i].nome, 500, stdin);
+            removerQuebraLinha(tabela[i].nome);
+
+            printf("Digite o novo Email: ");
+            fgets(tabela[i].email, 500, stdin);
+            removerQuebraLinha(tabela[i].email);
+
+            printf("Digite o novo Telefone: ");
+            fgets(tabela[i].telefone, 20, stdin);
+            removerQuebraLinha(tabela[i].telefone);
+
+            printf("\nCadastro atualizado com sucesso!\n");
+            return;
+        }
+    }
+
+    printf("ID nao encontrado.\n");
+}
+
+void Buscar() {
+    if (total == 0) {
+        printf("\nNenhum cadastro encontrado.\n");
+        return;
+    }
+
+    printf("\n BUSCAR \n");
+    int selecao;
+
+    printf("1) Buscar por ID\n");
+    printf("2) Buscar por Nome\n");
+    printf("3) Buscar por Email\n");
+    printf("4) Buscar por Telefone\n");
+    printf("Digite a opcao: ");
+
+    scanf("%d", &selecao);
+    getchar();
+
+    switch (selecao) {
+
+        case 1: {
+            int idBusca;
+            printf("Digite o ID: ");
+            scanf("%d", &idBusca);
+            getchar();
+
+            for (int i = 0; i < total; i++) {
+                if (tabela[i].id == idBusca) {
+                    printf("\nEncontrado:\n");
+                    printf("ID: %d | Nome: %s | Email: %s | Telefone: %s\n",
+                           tabela[i].id,
+                           tabela[i].nome,
+                           tabela[i].email,
+                           tabela[i].telefone);
+                    return;
+                }
+            }
+
+            printf("ID nao encontrado.\n");
+            break;
+        }
+
+        case 2: {
+            char nomeBusca[500];
+            printf("Digite o Nome: ");
+            fgets(nomeBusca, 500, stdin);
+            removerQuebraLinha(nomeBusca);
+
+            for (int i = 0; i < total; i++) {
+                if (strcmp(tabela[i].nome, nomeBusca) == 0) {
+                    printf("\nEncontrado:\n");
+                    printf("ID: %d | Nome: %s | Email: %s | Telefone: %s\n",
+                           tabela[i].id,
+                           tabela[i].nome,
+                           tabela[i].email,
+                           tabela[i].telefone);
+                    return;
+                }
+            }
+
+            printf("Nome nao encontrado.\n");
+            break;
+        }
+
+        case 3: {
+            char emailBusca[500];
+            printf("Digite o Email: ");
+            fgets(emailBusca, 500, stdin);
+            removerQuebraLinha(emailBusca);
+
+            for (int i = 0; i < total; i++) {
+                if (strcmp(tabela[i].email, emailBusca) == 0) {
+                    printf("\nEncontrado:\n");
+                    printf("ID: %d | Nome: %s | Email: %s | Telefone: %s\n",
+                           tabela[i].id,
+                           tabela[i].nome,
+                           tabela[i].email,
+                           tabela[i].telefone);
+                    return;
+                }
+            }
+
+            printf("Email nao encontrado.\n");
+            break;
+        }
+
+        case 4: {
+            char telefoneBusca[20];
+            printf("Digite o Telefone: ");
+            fgets(telefoneBusca, 20, stdin);
+            removerQuebraLinha(telefoneBusca);
+
+            for (int i = 0; i < total; i++) {
+                if (strcmp(tabela[i].telefone, telefoneBusca) == 0) {
+                    printf("\nEncontrado:\n");
+                    printf("ID: %d | Nome: %s | Email: %s | Telefone: %s\n",
+                           tabela[i].id,
+                           tabela[i].nome,
+                           tabela[i].email,
+                           tabela[i].telefone);
+                    return;
+                }
+            }
+
+            printf("Telefone nao encontrado.\n");
+            break;
+        }
+
+        default:
+            printf("Opcao invalida.\n");
+    }
+}
 int main() {
 
     int opcao;
@@ -120,10 +261,20 @@ int main() {
 
         switch (opcao) {
             case 1:
+                Cadastrar();
                 break;
             case 2:
+                Listar();
                 break;
             case 3:
+                Buscar();
+                break;
+            case 4:
+                Editar();
+                break;
+            case 5:
+                break;
+            case 6:
                 break;
             case 4:
                 break;
@@ -133,9 +284,10 @@ int main() {
             case 6:
                 break;
             case 7:
+                exit(0);
                 break;
             default:
-                break;
+                printf("Opcao invalida.\n");
         }
     } while( opcao != 7);
 
