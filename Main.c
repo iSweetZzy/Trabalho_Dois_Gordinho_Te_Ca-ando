@@ -16,6 +16,8 @@ void removerQuebraLinha(char *str) {
 struct Tabela *tabela = NULL;
 int total = 0;
 
+int proximoID = 1;
+
 void Cadastrar() {
 
     tabela = realloc(tabela, (total + 1) * sizeof(struct Tabela));
@@ -25,10 +27,10 @@ void Cadastrar() {
         exit(1);
     }
 
-    tabela[total].id = total + 1;
+    tabela[total].id = proximoID;
+    proximoID++;
 
     printf("\n CADASTRAR \n");
-
 
     printf("\nDigite o Nome: ");
     fgets(tabela[total].nome, 500, stdin);
@@ -41,6 +43,7 @@ void Cadastrar() {
     printf("Digite o Telefone: ");
     fgets(tabela[total].telefone, 25, stdin);
     removerQuebraLinha(tabela[total].telefone);
+
     total++;
 }
 
@@ -59,7 +62,6 @@ void Listar() {
 }
 
 void Excluir() {
-void Editar() {
     if (total == 0) {
         printf("\nNenhum cadastro encontrado.\n");
         return;
@@ -74,14 +76,6 @@ void Editar() {
     for (int i = 0; i < total; i++) {
 
         if (tabela[i].id == idExcluir) {
-    int idEditar;
-    printf("\n EDITAR \n");
-    printf("Digite o ID que deseja editar: ");
-    scanf("%d", &idEditar);
-    getchar();
-
-    for (int i = 0; i < total; i++) {
-        if (tabela[i].id == idEditar) {
 
             printf("\nRegistro encontrado:\n");
             printf("ID: %d | Nome: %s | Email: %s | Telefone: %s\n",
@@ -117,6 +111,27 @@ void Editar() {
     printf("ID nao encontrado.\n");
 }
 
+void Editar() {
+    if (total == 0) {
+        printf("\nNenhum cadastro encontrado.\n");
+        return;
+    }
+
+    int idEditar;
+    printf("\n EDITAR \n");
+    printf("Digite o ID que deseja editar: ");
+    scanf("%d", &idEditar);
+    getchar();
+
+    for (int i = 0; i < total; i++) {
+        if (tabela[i].id == idEditar) {
+
+            printf("\nRegistro encontrado:\n");
+            printf("ID: %d | Nome: %s | Email: %s | Telefone: %s\n",
+                   tabela[i].id,
+                   tabela[i].nome,
+                   tabela[i].email,
+                   tabela[i].telefone);
 
             printf("\nDigite o novo Nome: ");
             fgets(tabela[i].nome, 500, stdin);
@@ -137,6 +152,7 @@ void Editar() {
 
     printf("ID nao encontrado.\n");
 }
+
 
 void Buscar() {
     if (total == 0) {
@@ -271,12 +287,6 @@ int main() {
                 break;
             case 4:
                 Editar();
-                break;
-            case 5:
-                break;
-            case 6:
-                break;
-            case 4:
                 break;
             case 5:
                 Excluir();
