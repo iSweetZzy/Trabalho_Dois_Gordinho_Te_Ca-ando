@@ -58,6 +58,57 @@ void Listar() {
     }
 }
 
+void Excluir() {
+    if (total == 0) {
+        printf("\nNenhum cadastro encontrado.\n");
+        return;
+    }
+
+    int idExcluir;
+    printf("\n EXCLUIR \n");
+    printf("Digite o ID que deseja excluir: ");
+    scanf("%d", &idExcluir);
+    getchar();
+
+    for (int i = 0; i < total; i++) {
+
+        if (tabela[i].id == idExcluir) {
+
+            printf("\nRegistro encontrado:\n");
+            printf("ID: %d | Nome: %s | Email: %s | Telefone: %s\n",
+                   tabela[i].id,
+                   tabela[i].nome,
+                   tabela[i].email,
+                   tabela[i].telefone);
+
+            char confirmacao;
+            printf("\nTem certeza que deseja excluir? (S/N): ");
+            scanf("%c", &confirmacao);
+            getchar();
+
+            if (confirmacao == 'S' || confirmacao == 's') {
+
+                for (int j = i; j < total - 1; j++) {
+                    tabela[j] = tabela[j + 1];
+                }
+
+                total--;
+
+                tabela = realloc(tabela, total * sizeof(struct Tabela));
+
+                printf("\nCadastro excluido com sucesso!\n");
+            } else {
+                printf("\nExclusao cancelada.\n");
+            }
+
+            return;
+        }
+    }
+
+    printf("ID nao encontrado.\n");
+}
+
+
 int main() {
 
     int opcao;
@@ -77,6 +128,7 @@ int main() {
             case 4:
                 break;
             case 5:
+                Excluir();
                 break;
             case 6:
                 break;
