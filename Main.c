@@ -270,7 +270,7 @@ int main() {
 
     int opcao;
     do{
-        printf("Selecione o item desejado\n 1) Cadastrar\n 2) Listar \n 3) Buscar\n 4) Editar\n 5) Excluir\n 6) Creditos\n 7) Sair\n");
+        printf("Selecione o item desejado\n 1) Cadastrar\n 2) Listar \n 3) Buscar\n 4) Editar\n 5) Excluir\n 6) Sair\n");
         printf("Digite a opcao: ");
         scanf("%d", &opcao);
         getchar();
@@ -292,14 +292,12 @@ int main() {
                 Excluir();
                 break;
             case 6:
-                break;
-            case 7:
                 exit(0);
                 break;
             default:
                 printf("Opcao invalida.\n");
         }
-    } while( opcao != 7);
+    } while( opcao != 6);
 
     return 0;
 }
