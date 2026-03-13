@@ -2,6 +2,7 @@ SISTEMA DE GERENCIAMENTO DE CADASTROS (CRUD)
 
 Este projeto consiste em um sistema de gerenciamento de contatos desenvolvido em Linguagem C como parte das atividades academicas do curso de Engenharia de Software. O software utiliza conceitos de alocacao dinamica de memoria e estruturas de dados (structs) para gerenciar registros de forma eficiente.
 
+
 FUNCIONALIDADES
 
   Cadastro: Inclusao de novos registros com tratamento de entrada de dados.
@@ -13,6 +14,7 @@ FUNCIONALIDADES
   Edicao: Atualizacao de dados de registros ja existentes.
 
   Exclusao: Remocao de contatos com realocacao de memoria automatica.
+  
 
 TECNOLOGIAS E CONCEITOS
 
@@ -23,6 +25,7 @@ TECNOLOGIAS E CONCEITOS
   Gerenciamento de Memoria: Alocacao dinamica com realloc.
 
   Estrutura de Dados: Implementacao de structs para representacao de dados.
+  
 
 INTEGRANTES E CONTRIBUICOES
 
@@ -35,6 +38,7 @@ INTEGRANTES E CONTRIBUICOES
   Isaaque: Implementacao da logica de Editar registros.
 
   Gabi: Desenvolvimento da funcao de Excluir e reorganizacao do array.
+  
 
 INSTRUCOES DE COMPILACAO E EXECUCAO
 
